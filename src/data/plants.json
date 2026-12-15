@@ -52,7 +52,8 @@
   },
   {
     "id": "hibiscus_rosa",
-    "title": "Гібіск китайська рожа",
+    "title": "Гібіскус",
+    "titlePopular": "Китайська троянда",
     "image": "assets/plants/hibiscus_rosa.jpg",
     "fertilizers": "мінеральні та органічні добрива для декоративно-квітучих рослин",
     "fertilizersIcon": ["mineral", "flower"]
@@ -67,14 +68,14 @@
   },
   {
     "id": "sansevieria_cylindrica",
-    "title": "Сансев'є́рія циліндри́чна",
+    "title": "Сансев'єрія циліндрична",
     "image": "assets/plants/sansevieria_cylindrica.webp",
     "fertilizers": "минеральные для кактусов и суккулентов",
     "fertilizersIcon": ["mineral", "cactus"]
   },
   {
     "id": "sansevieria_hanni",
-    "title": "Сансев'є́рія Ханні",
+    "title": "Сансев'єрія Ханні",
     "image": "assets/plants/sansevieria_hanni.webp",
     "fertilizers": "минеральные для кактусов и суккулентов",
     "fertilizersIcon": ["mineral", "cactus"]

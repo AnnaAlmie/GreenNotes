@@ -14,81 +14,31 @@
 import AsideMenu from "./components/AsideMenu.vue";
 </script>
 
-<style lang="scss">
-@use "sass:color";
-
-$bg: #ecfdf5;
-$text: #065f46;
-$panel: #ffffff;
-$shadow: rgba(15, 23, 42, 0.12);
-
-:root {
-  color-scheme: light;
-  font-family:
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-}
-
-body {
-  margin: 0;
-  background: $bg;
-  color: $text;
-}
-
+<style lang="scss" scoped>
 .app-shell {
   min-height: 100vh;
   display: grid;
-  place-items: center;
-  padding: 2rem;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 3rem);
 }
 
 .app-content {
   width: 100%;
-  background: $panel;
-  border-radius: 1rem;
-  padding: 2rem;
-  box-shadow: 0 24px 64px $shadow;
+  min-width: 0;
+  padding: clamp(0.25rem, 1.5vw, 1.5rem) 0;
 }
 
-.content-wrap {
-  width: 100%;
-}
-
-@media (min-width: 880px) {
-  .app-shell {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 1.5rem;
-    align-items: start;
-  }
-}
-
-@media (max-width: 879px) {
+@media (max-width: 800px) {
   .app-shell {
     display: block;
+    padding: 1rem 1rem calc(5.5rem + env(safe-area-inset-bottom));
   }
-}
 
-h1 {
-  margin: 0 0 1rem;
-  font-size: clamp(2.25rem, 5vw, 3rem);
-}
-
-p {
-  margin: 0;
-  line-height: 1.75;
-  color: color.adjust($text, $lightness: -10%);
-}
-
-code {
-  background: #d1fae5;
-  padding: 0.15em 0.35em;
-  border-radius: 0.35em;
-  font-size: 0.95em;
+  .app-content {
+    padding-top: 0;
+  }
 }
 </style>

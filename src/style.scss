@@ -1,18 +1,11 @@
-/* Reset / normalize rules */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-html {
-  line-height: 1.15;
-  -webkit-text-size-adjust: 100%;
-  min-height: 100%;
-}
-
-body {
-  margin: 0;
+:root {
+  color-scheme: light;
   font-family:
     Inter,
     ui-sans-serif,
@@ -21,8 +14,35 @@ body {
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  background: #f8fafc;
-  color: #0f172a;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-forest: #176b57;
+  --color-forest-deep: #105341;
+  --color-mint: #a9d7c8;
+  --color-mint-soft: #e6f2ec;
+  --color-ivory: #f7f6f0;
+  --color-paper: #fffefa;
+  --color-ink: #20272a;
+  --color-muted: #727b77;
+  --color-line: #e6e8e1;
+  --shadow-card: 0 12px 32px rgba(32, 48, 41, 0.07);
+  --radius-card: 1.25rem;
+  --radius-control: 999px;
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ivory);
+  color: var(--color-ink);
   min-height: 100vh;
 }
 
@@ -71,28 +91,22 @@ textarea {
   font: inherit;
 }
 
-button,
-input {
-  overflow: visible;
-}
-
 button {
   border: none;
   background: transparent;
+  color: inherit;
 }
 
 [hidden] {
   display: none;
-  // use <section hidden></section>
-  // <section :hidden="isHidden"></section>
-  // <section {{ isHidden ? 'hidden' : '' }}></section>
 }
 
-.icon {
-  display: inline-flex;
-  width: 2rem;
-  height: 2rem;
-  margin-right: 0.5rem;
-  background: url("./assets/plant-icon.jpg") center/contain no-repeat;
-  vertical-align: middle;
+::selection {
+  background: var(--color-mint);
+  color: var(--color-forest-deep);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-mint);
+  outline-offset: 3px;
 }
