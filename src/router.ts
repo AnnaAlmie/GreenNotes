@@ -9,10 +9,6 @@ const routes = [
     component: NotesPage,
   },
   {
-    path: "/GreenNotes",
-    redirect: "/",
-  },
-  {
     path: "/plant/:id",
     name: "PlantDetail",
     component: PlantDetailPage,
@@ -21,7 +17,7 @@ const routes = [
 ];
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes,
 });
 
