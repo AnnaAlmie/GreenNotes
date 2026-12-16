@@ -5,7 +5,9 @@ export type FertilizerIcon =
   | "leaf"
   | "cactus"
   | "citrus"
-  | "onion";
+  | "onion"
+  | "notSafeForAnimals"
+  | "waterBottom";
 
 export interface Plant {
   id: string;

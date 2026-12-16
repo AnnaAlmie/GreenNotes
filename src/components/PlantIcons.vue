@@ -32,7 +32,7 @@ const props = defineProps<{
   & > img {
     width: 1.5rem;
     height: 1.5rem;
-    padding: 0.2rem;
+    padding: 0.15rem;
     border-radius: 50%;
     background: var(--color-mint-soft);
   }

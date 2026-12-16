@@ -153,6 +153,7 @@ dd {
   & > :deep() img {
     width: 2.5rem;
     height: 2.5rem;
+    padding: 0.35rem;
   }
 }
 
