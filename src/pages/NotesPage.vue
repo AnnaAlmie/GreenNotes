@@ -55,19 +55,7 @@
 import { computed, ref } from "vue";
 import PlantCard from "../components/PlantCard.vue";
 import plantData from "../data/plants.json";
-
-interface Plant {
-  id: string;
-  title: string;
-  titlePopular?: string;
-  image: string;
-  fertilizersIcon: Array<
-    "mineral" | "organic" | "flower" | "leaf" | "cactus" | "citrus"
-  >;
-  description: string;
-  light: string;
-  water: string;
-}
+import type { Plant } from "@/types/plant";
 
 const plants: Plant[] = plantData as Plant[];
 const searchQuery = ref("");

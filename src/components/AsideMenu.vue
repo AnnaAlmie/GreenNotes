@@ -113,13 +113,7 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import plants from "../data/plants.json";
-
-interface Plant {
-  id: string;
-  image: string;
-  title: string;
-  titlePopular?: string;
-}
+import type { Plant } from "@/types/plant";
 
 const plantsList: Plant[] = plants as Plant[];
 const isMenuOpen = ref(false);

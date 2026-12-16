@@ -1,10 +1,26 @@
+<script setup lang="ts">
+import { computed } from "vue";
+import { useRoute } from "vue-router";
+import plants from "@/data/plants.json";
+import PlantImage from "@/components/PlantImage.vue";
+import PlantIcons from "@/components/PlantIcons.vue";
+import type { Plant } from "@/types/plant";
+
+const route = useRoute();
+
+const plant = computed(() => {
+  const id = route.params.id as string;
+  return (plants as Plant[]).find((item) => item.id === id);
+});
+</script>
+
 <template>
   <section class="detail-page" v-if="plant">
     <router-link to="/" class="back-link">
       <span aria-hidden="true">←</span> До колекції рослин
     </router-link>
 
-    <div class="detail-card">
+    <div class="detail-card columns">
       <div class="detail-image">
         <PlantImage :image="plant.image" :alt="plant.title" />
       </div>
@@ -13,94 +29,62 @@
         <p v-if="plant.titlePopular" class="popular-title">
           {{ plant.titlePopular }}
         </p>
+        <PlantIcons :fertilizersIcon="plant.fertilizersIcon" />
+      </div>
+    </div>
+
+    <div class="detail-card detail-body">
+      <dl class="care-list">
+        <div v-if="plant.light" class="care-item">
+          <dt>Освітлення</dt>
+          <dd>{{ plant.light }}</dd>
+        </div>
+        <div v-if="plant.water" class="care-item">
+          <dt>Полив</dt>
+          <dd>{{ plant.water }}</dd>
+        </div>
+        <div v-if="plant.fertilizers" class="care-item">
+          <dt>Підживлення</dt>
+          <dd>{{ plant.fertilizers }}</dd>
+        </div>
+        <div v-if="plant.lifeArea" class="care-item">
+          <dt>Природне середовище</dt>
+          <dd>{{ plant.lifeArea }}</dd>
+        </div>
         <p v-if="plant.description" class="description">
           {{ plant.description }}
         </p>
-        <dl class="care-list">
-          <div v-if="plant.light" class="care-item">
-            <dt>Освітлення</dt>
-            <dd>{{ plant.light }}</dd>
-          </div>
-          <div v-if="plant.water" class="care-item">
-            <dt>Полив</dt>
-            <dd>{{ plant.water }}</dd>
-          </div>
-          <div v-if="plant.fertilizers" class="care-item">
-            <dt>Підживлення</dt>
-            <dd>{{ plant.fertilizers }}</dd>
-          </div>
-          <div v-if="plant.lifeArea" class="care-item">
-            <dt>Природне середовище</dt>
-            <dd>{{ plant.lifeArea }}</dd>
-          </div>
-        </dl>
-      </div>
+      </dl>
     </div>
   </section>
 </template>
-
-<script setup lang="ts">
-import { computed, watch } from "vue";
-import { useRoute, useRouter } from "vue-router";
-import plants from "@/data/plants.json";
-import PlantImage from "@/components/PlantImage.vue";
-
-interface Plant {
-  id: string;
-  title: string;
-  image: string;
-  description: string;
-  light: string;
-  water: string;
-  fertilizers?: string;
-  lifeArea?: string;
-  titlePopular?: string;
-}
-
-const route = useRoute();
-const router = useRouter();
-
-const plant = computed(() => {
-  const id = route.params.id as string;
-  return (plants as Plant[]).find((item) => item.id === id);
-});
-
-watch(
-  plant,
-  (currentPlant) => {
-    if (!currentPlant) {
-      router.replace("/");
-    }
-  },
-  { immediate: true },
-);
-</script>
 
 <style lang="scss" scoped>
 .detail-page {
   max-width: 1100px;
   margin: 0 auto;
 }
+.columns {
+  display: grid;
+  grid-template-columns: minmax(160px, 400px) minmax(300px, 1fr);
+  min-height: min(70vh, 680px);
+}
 
 .detail-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-  min-height: min(70vh, 680px);
   border: 1px solid rgba(32, 48, 41, 0.055);
   border-radius: var(--radius-card);
   overflow: hidden;
   background: var(--color-paper);
   box-shadow: var(--shadow-card);
+  margin-bottom: 1rem;
 }
 
 .detail-image {
-  min-height: 28rem;
   background: var(--color-mint-soft);
 }
 
 .detail-body {
-  align-self: center;
-  padding: clamp(1rem, 4vw, 3.5rem);
+  padding: 1rem;
 }
 
 h2 {
@@ -126,16 +110,13 @@ h2 {
 }
 
 .care-list {
-  display: grid;
-  gap: 0;
-  margin-top: 2rem;
+  margin: 0;
 }
 
 .care-item {
   display: flex;
   flex-direction: column;
   padding: 1rem 0;
-  border-top: 1px solid var(--color-line);
 }
 
 dt {
@@ -164,6 +145,14 @@ dd {
 
   &:hover {
     color: var(--color-forest-deep);
+  }
+}
+
+.icons {
+  margin-top: 1.75rem;
+  & > :deep() img {
+    width: 2.5rem;
+    height: 2.5rem;
   }
 }
 

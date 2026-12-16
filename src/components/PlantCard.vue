@@ -1,15 +1,7 @@
 <script setup lang="ts">
 import PlantImage from "@/components/PlantImage.vue";
-
-interface Plant {
-  id: string;
-  title: string;
-  titlePopular?: string;
-  image: string;
-  fertilizersIcon?: Array<
-    "mineral" | "organic" | "flower" | "leaf" | "cactus" | "citrus"
-  >;
-}
+import PlantIcons from "@/components/PlantIcons.vue";
+import type { Plant } from "@/types/plant";
 
 const props = defineProps<{ plant: Plant }>();
 </script>
@@ -28,18 +20,7 @@ const props = defineProps<{ plant: Plant }>();
           }}</span>
         </div>
       </div>
-      <div
-        v-if="plant.fertilizersIcon?.length"
-        class="icons"
-        aria-label="Типи добрив"
-      >
-        <PlantImage
-          v-for="icon in plant.fertilizersIcon"
-          :key="icon"
-          :image="`assets/icons/${icon}.svg`"
-          :alt="icon"
-        />
-      </div>
+      <PlantIcons :fertilizersIcon="plant.fertilizersIcon" />
     </div>
   </article>
 </template>
