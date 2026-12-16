@@ -100,7 +100,7 @@
     "title": "Гемантус",
     "image": "assets/plants/haemanthus.jpg",
     "fertilizers": "минеральные комплексы для луковичных или цветущих растений",
-    "fertilizersIcon": ["mineral", "flower", "onion"]
+    "fertilizersIcon": ["notSafeForAnimals", "mineral", "flower", "onion"]
   },
   {
     "id": "eucharis",
@@ -170,7 +170,7 @@
     "titlePopular": "Золотистим вус",
     "image": "assets/plants/callisia_fragrans.jpg",
     "fertilizers": "комплексні мінеральні добрива для декоративно-листяних рослин",
-    "fertilizersIcon": ["mineral", "leaf"]
+    "fertilizersIcon": ["notSafeForAnimals", "mineral", "leaf"]
   },
   {
     "id": "cactaceae",
